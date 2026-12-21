@@ -31,7 +31,7 @@ class ChatController extends Controller
     {
         abort_unless($conversation->user_id === $request->user()->id, 404);
         $data = $request->validate(['message' => ['required','string','min:1','max:5000']]);
-        $history = $conversation->messages()->oldest()->limit(30)->get(['sender','message'])->toArray();
+        $history = $conversation->messages()->latest('id')->limit(30)->get(['sender','message'])->reverse()->values()->toArray();
         $conversation->messages()->create(['sender' => 'user', 'message' => trim($data['message'])]);
         $answer = $gemini->reply($history, trim($data['message']));
         $saved = $conversation->messages()->create(['sender' => 'ai', 'message' => $answer]);
