@@ -1,11 +1,11 @@
 <?php
 
-namespace App\\Http\\Controllers\\Api;
+namespace App\Http\Controllers\Api;
 
-use App\\Http\\Controllers\\Controller;
-use App\\Models\\AiConversation;
-use App\\Services\\GeminiService;
-use Illuminate\\Http\\Request;
+use App\Http\Controllers\Controller;
+use App\Models\AiConversation;
+use App\Services\GeminiService;
+use Illuminate\Http\Request;
 
 class ChatController extends Controller
 {
