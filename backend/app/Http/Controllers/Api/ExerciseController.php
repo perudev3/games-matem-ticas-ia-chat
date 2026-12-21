@@ -29,11 +29,13 @@ class ExerciseController extends Controller
             $a = random_int(1, 20 * $level); $b = random_int(1, 20 * $level); $operator = '+';
         }
         $answer = match ($operator) { '+' => $a + $b, '-' => $a - $b, '×' => $a * $b, '÷' => intdiv($a, $b) };
-        $options = [$answer, $answer + random_int(1, 5), max(0, $answer - random_int(1, 5)), $answer + random_int(6, 10), max(0, $answer - random_int(6, 10))];
-        $options = array_values(array_unique($options));
-        while (count($options) < 4) $options[] = $answer + count($options) + 11;
+        $options = [$answer];
+        while (count($options) < 4) {
+            $candidate = max(0, $answer + random_int(-10, 10));
+            if (!in_array($candidate, $options, true)) $options[] = $candidate;
+        }
         shuffle($options);
-        return response()->json(['question' => "{$a} {$operator} {$b} = ?", 'options' => array_slice($options, 0, 4), 'answer' => $answer, 'practice' => $data['practice'], 'level' => $level]);
+        return response()->json(['question' => "{$a} {$operator} {$b} = ?", 'options' => $options, 'answer' => $answer, 'points' => 20, 'practice' => $data['practice'], 'level' => $level]);
     }
 
     public function complete(Request $request)
