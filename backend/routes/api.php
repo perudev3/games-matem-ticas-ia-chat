@@ -1,11 +1,11 @@
 <?php
 
-use App\\Http\\Controllers\\Api\\AuthController;
-use App\\Http\\Controllers\\Api\\ChatController;
-use App\\Http\\Controllers\\Api\\DashboardController;
-use App\\Http\\Controllers\\Api\\ExerciseController;
-use App\\Http\\Controllers\\Api\\ProfileController;
-use Illuminate\\Support\\Facades\\Route;
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\ChatController;
+use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\ExerciseController;
+use App\Http\Controllers\Api\ProfileController;
+use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
     Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1');
